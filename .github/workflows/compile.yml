@@ -1,0 +1,21 @@
+name: compile
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  esphome:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ESPHome
+        run: pip install "esphome==2026.11.3"
+
+      - name: Compile the component
+        run: esphome compile tests/ci.yaml
