@@ -1,0 +1,31 @@
+# Firmware compile of the nrf24 component. No radio and no secrets.
+# external_components path is relative to this file.
+
+esphome:
+  name: nrf24-ci
+  friendly_name: nRF24 CI
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+
+spi:
+  clk_pin: GPIO18
+  mosi_pin: GPIO23
+  miso_pin: GPIO19
+
+external_components:
+  - source:
+      type: local
+      path: ../components
+
+nrf24:
+  id: my_nrf24
+  cs_pin: GPIO5
+  ce_pin: GPIO17
+  channel: 76
+  rf_data_rate: "1MBPS"
+  pa_level: "LOW"
